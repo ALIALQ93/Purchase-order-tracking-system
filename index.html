@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <!-- ارفع هذا الإصدار مع version.json عند كل نشر حتى تظهر نافذة التحديث لمستخدمي النسخة القديمة. -->
-  <meta name="app-version" content="2026.11.19.2" />
+  <meta name="app-version" content="2026.12.12.1" />
   <title>نظام تتبع أوامر الشراء</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -863,6 +863,41 @@
       margin-inline-start: 0.2rem;
       letter-spacing: 0;
       user-select: none;
+    }
+
+    .po-gen-star-cell {
+      width: 2.4rem;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    .po-gen-star-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-size: 1.2rem;
+      line-height: 1;
+      padding: 0.1rem 0.2rem;
+      color: #94a3b8;
+    }
+
+    .po-gen-star-btn.is-on,
+    .po-gen-star-btn:hover {
+      color: #c27803;
+    }
+
+    .po-gen-star-btn:disabled {
+      cursor: wait;
+      opacity: 0.55;
+    }
+
+    .data-table tr.po-gen-row-starred td {
+      background: #fff8eb;
+    }
+
+    .data-table tr.po-gen-row-starred:hover td {
+      background: #fff1d6;
     }
 
     .section-checkboxes {
@@ -6563,6 +6598,14 @@
                 <span data-i18n="filterSupplierLabel">المورد</span>
                 <select id="po-general-filter-supplier"></select>
               </label>
+              <label class="po-filter-field">
+                <span data-i18n="filterGenPoStarLabel">النجمة</span>
+                <select id="po-general-filter-star">
+                  <option value="" data-i18n="filterAll">الكل</option>
+                  <option value="yes" data-i18n="filterGenPoStarYes">المميزة بنجمة</option>
+                  <option value="no" data-i18n="filterGenPoStarNo">بدون نجمة</option>
+                </select>
+              </label>
               <button type="button" class="btn btn-secondary btn-sm btn-clear-po-filters" id="po-general-filter-reset" data-i18n="poProjectsClearFilters">
                 مسح الفلاتر
               </button>
@@ -8577,6 +8620,12 @@
         poProjectsColumnsSaved: "تم حفظ تفضيل الأعمدة",
         filterSupplierLabel: "المورد",
         colGenPoDate: "التاريخ",
+        filterGenPoStarLabel: "النجمة",
+        filterGenPoStarYes: "المميزة بنجمة",
+        filterGenPoStarNo: "بدون نجمة",
+        colGenPoStar: "نجمة",
+        genPoStarOn: "مميز بنجمة — انقر لإزالة التمييز",
+        genPoStarOff: "تمييز هذا الأمر بنجمة",
         poGeneralFilterNoMatch: "لا توجد أوامر تطابق الفلاتر.",
         filterRegionLabel: "المنطقة",
         filterExtraReceiptLabel: "مواد إضافية ★",
@@ -8991,7 +9040,7 @@
         emptySupervisorQueue: "لا توجد طلبات بانتظار موافقتك.",
         whatsNewTitle: "تحديث جديد",
         whatsNewBody:
-          "<p style=\"margin:0 0 .55rem\"><strong>الإصدار 2026.11.19.2</strong></p><ul style=\"margin:0;padding-inline-start:1.2rem;display:grid;gap:.45rem\"><li><strong>أوامر شراء المشاريع:</strong> إظهار/إخفاء أعمدة الجدول مع حفظ التفضيل لكل مستخدم.</li><li><strong>فلتر المشروع:</strong> كما في الإصدار السابق.</li></ul>",
+          "<p style=\"margin:0 0 .55rem\"><strong>الإصدار 2026.12.12.1</strong></p><ul style=\"margin:0;padding-inline-start:1.2rem;display:grid;gap:.45rem\"><li><strong>أوامر شراء الإدارة العامة:</strong> تمييز بعض الأوامر بنجمة، مع فلتر لإظهار المميزة أو غير المميزة.</li><li><strong>الطباعة الاحترافية:</strong> ألوان أغمق حتى يبقى المستند واضحاً بعد التوقيع والمسح الضوئي.</li></ul>",
         whatsNewGotIt: "فهمت",
         appUpdateTitle: "يتوفر تحديث جديد",
         appUpdateBody:
@@ -10076,6 +10125,12 @@
         poProjectsColumnsSaved: "Column preferences saved",
         filterSupplierLabel: "Supplier",
         colGenPoDate: "Date",
+        filterGenPoStarLabel: "Star",
+        filterGenPoStarYes: "Starred",
+        filterGenPoStarNo: "Not starred",
+        colGenPoStar: "Star",
+        genPoStarOn: "Starred — click to remove",
+        genPoStarOff: "Star this order",
         poGeneralFilterNoMatch: "No orders match the filters.",
         filterRegionLabel: "Region",
         filterExtraReceiptLabel: "Extra materials ★",
@@ -10490,7 +10545,7 @@
         emptySupervisorQueue: "No requests awaiting your approval.",
         whatsNewTitle: "What's new",
         whatsNewBody:
-          "<p style=\"margin:0 0 .55rem\"><strong>Version 2026.11.19.2</strong></p><ul style=\"margin:0;padding-inline-start:1.2rem;display:grid;gap:.45rem\"><li><strong>Project purchase orders:</strong> show/hide table columns with per-user saved preferences.</li><li><strong>Project filter:</strong> as in the previous release.</li></ul>",
+          "<p style=\"margin:0 0 .55rem\"><strong>Version 2026.12.12.1</strong></p><ul style=\"margin:0;padding-inline-start:1.2rem;display:grid;gap:.45rem\"><li><strong>General administration orders:</strong> star selected orders, and filter to starred or unstarred.</li><li><strong>Professional print:</strong> darker colors so the document stays readable after signing and scanning.</li></ul>",
         whatsNewGotIt: "Got it",
         appUpdateTitle: "A new update is available",
         appUpdateBody:
@@ -11838,6 +11893,7 @@
     };
     let generalPurchaseOrdersContext = null;
     let generalPoFiltersWired = false;
+    const generalPoStarBusy = new Set();
     let lastPoPrintDoc = null;
     /** مصدر بيانات الطباعة — منفصل عن DOM المعاينة */
     let lastPo007PrintSource = null;
@@ -19709,6 +19765,7 @@
             createdAt: null,
             createdBy: null,
             updatedAt: null,
+            starred: false,
           };
         }
         generalPo007PendingLoad.po = po;
@@ -28716,6 +28773,7 @@
       const to = $("po-general-filter-to");
       const co = $("po-general-filter-company");
       const su = $("po-general-filter-supplier");
+      const star = $("po-general-filter-star");
       if (from) from.value = "";
       if (to) to.value = "";
       if (co) {
@@ -28726,14 +28784,17 @@
         su.value = "";
         su.selectedIndex = 0;
       }
+      if (star) star.value = "";
     }
 
-    function generalPoRowMatchesFilters(r, from, to, company, supplier) {
+    function generalPoRowMatchesFilters(r, from, to, company, supplier, star) {
       const ymd = generalPoRowDateYmd(r);
       if (from && (!ymd || ymd < from)) return false;
       if (to && (!ymd || ymd > to)) return false;
       if (company && generalPoCompanyDisplay(r) !== company) return false;
       if (supplier && generalPoSupplierDisplay(r) !== supplier) return false;
+      if (star === "yes" && r?.starred !== true) return false;
+      if (star === "no" && r?.starred === true) return false;
       return true;
     }
 
@@ -28766,7 +28827,7 @@
     function wireGeneralPoFiltersOnce() {
       if (generalPoFiltersWired) return;
       generalPoFiltersWired = true;
-      ["po-general-filter-from", "po-general-filter-to", "po-general-filter-company", "po-general-filter-supplier"].forEach(
+      ["po-general-filter-from", "po-general-filter-to", "po-general-filter-company", "po-general-filter-supplier", "po-general-filter-star"].forEach(
         (fid) => {
           $(fid)?.addEventListener("change", () => renderGeneralPurchaseOrdersTable());
         }
@@ -28777,8 +28838,31 @@
       });
     }
 
+    async function toggleGeneralPoStar(id) {
+      const poId = (id || "").trim();
+      if (!poId || generalPoStarBusy.has(poId)) return;
+      const row = generalPurchaseOrdersContext?.rows?.find((r) => r.id === poId);
+      if (!row) return;
+      const next = row.starred !== true;
+      generalPoStarBusy.add(poId);
+      row.starred = next;
+      renderGeneralPurchaseOrdersTable();
+      try {
+        await updateDoc(doc(db, "purchaseOrders", poId), { starred: next });
+      } catch (err) {
+        row.starred = !next;
+        alert(t("saveFailed") + " " + (err.message || ""));
+      } finally {
+        generalPoStarBusy.delete(poId);
+        renderGeneralPurchaseOrdersTable();
+      }
+    }
+
     function bindGeneralPurchaseOrdersTableActions(wrap, rows) {
       if (!wrap) return;
+      wrap.querySelectorAll(".po-gen-star-btn").forEach((btn) => {
+        btn.addEventListener("click", () => void toggleGeneralPoStar(btn.dataset.id));
+      });
       wrap.querySelectorAll(".btn-edit-po").forEach((btn) => {
         btn.addEventListener("click", () => openPoModal(btn.dataset.scope, btn.dataset.id));
       });
@@ -28833,14 +28917,16 @@
       const to = ($("po-general-filter-to")?.value || "").trim();
       const company = ($("po-general-filter-company")?.value || "").trim();
       const supplier = ($("po-general-filter-supplier")?.value || "").trim();
-      const rows = (ctx.rows || []).filter((r) => generalPoRowMatchesFilters(r, from, to, company, supplier));
+      const star = ($("po-general-filter-star")?.value || "").trim();
+      const rows = (ctx.rows || []).filter((r) => generalPoRowMatchesFilters(r, from, to, company, supplier, star));
       if (!rows.length) {
         wrap.innerHTML = `<p class="empty-state">${t(
-          from || to || company || supplier ? "poGeneralFilterNoMatch" : "noOrdersYet"
+          from || to || company || supplier || star ? "poGeneralFilterNoMatch" : "noOrdersYet"
         )}</p>`;
         return;
       }
       const thead = `<tr>
+              <th class="po-gen-star-cell">${t("colGenPoStar")}</th>
               <th>${t("colGenPoPoNo")}</th>
               <th>${t("colGenPoDate")}</th>
               <th>${t("colGenPoCompany")}</th>
@@ -28858,8 +28944,14 @@
           const comp = generalPoCompanyDisplay(r);
           const sup = generalPoSupplierDisplay(r);
           const invCl = normalizeInvoiceChecklist(g?.invoiceChecklist);
+          const starred = r.starred === true;
+          const starBusy = generalPoStarBusy.has(r.id);
+          const starLabel = starred ? t("genPoStarOn") : t("genPoStarOff");
           return `
-                <tr>
+                <tr class="${starred ? "po-gen-row-starred" : ""}">
+                  <td class="po-gen-star-cell">
+                    <button type="button" class="po-gen-star-btn${starred ? " is-on" : ""}" data-id="${escapeAttr(r.id)}" aria-pressed="${starred ? "true" : "false"}" title="${escapeAttr(starLabel)}" aria-label="${escapeAttr(starLabel)}"${starBusy ? " disabled" : ""}>${starred ? "★" : "☆"}</button>
+                  </td>
                   <td>${escapeHtml(poNo)}</td>
                   <td>${escapeHtml(poDate)}</td>
                   <td>${escapeHtml(comp)}</td>
